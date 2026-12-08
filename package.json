@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "gz302-command-center",
+  "title": "GZ302 Command Center",
+  "description": "Power profiles, TDP, fan curves, RGB and battery control for the ASUS ROG Flow Z13 (GZ302).",
+  "categories": ["System"],
+  "license": "MIT",
+  "author": "psampir",
+  "contributors": [],
+  "icon": "extension_icon.png",
+  "version": "1.0.0",
+  "platforms": ["Linux"],
+  "commands": [
+    {
+      "name": "command-center",
+      "title": "GZ302 Command Center",
+      "description": "Power, fan, RGB and battery controls",
+      "mode": "view"
+    },
+    {
+      "name": "profile",
+      "title": "GZ302 Profile",
+      "description": "Switch the GZ302 power profile",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "profile",
+          "placeholder": "Profile",
+          "type": "dropdown",
+          "required": true,
+          "data": [
+            { "title": "Emergency (10 W)", "value": "emergency" },
+            { "title": "Battery (18 W)", "value": "battery" },
+            { "title": "Efficient (30 W)", "value": "efficient" },
+            { "title": "Balanced (40 W)", "value": "balanced" },
+            { "title": "Performance (55 W)", "value": "performance" },
+            { "title": "Gaming (70 W)", "value": "gaming" },
+            { "title": "Maximum (90 W)", "value": "maximum" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "title": "GZ302 Status",
+      "description": "Show current GZ302 state",
+      "mode": "view"
+    },
+    {
+      "name": "rgb",
+      "title": "GZ302 RGB",
+      "description": "Keyboard and lightbar RGB controls",
+      "mode": "view"
+    },
+    {
+      "name": "auto-switch",
+      "title": "GZ302 Auto-Switch",
+      "description": "Automatically switch profiles on AC/battery changes",
+      "mode": "no-view",
+      "interval": "30s"
+    }
+  ],
+  "preferences": [],
+  "scripts": {
+    "build": "vici build",
+    "dev": "vici develop",
+    "typecheck": "tsc --noEmit",
+    "lint": "vici lint"
+  },
+  "dependencies": {
+    "@vicinae/api": "0.31.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.2"
+  }
+}

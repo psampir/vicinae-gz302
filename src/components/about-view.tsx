@@ -1,0 +1,65 @@
+import {
+  Action,
+  ActionPanel,
+  Detail,
+  Icon,
+  Keyboard,
+  showToast,
+  Toast,
+} from "@vicinae/api";
+
+const VERSION = "1.0.0";
+const REPOSITORY = "https://github.com/psampir/gz302-vicinae";
+
+const MARKDOWN = `# GZ302 Command Center
+
+Version **${VERSION}**
+
+Power profiles, TDP, fan curves, RGB and battery control for the ASUS ROG Flow Z13 (GZ302).
+
+## Prerequisites
+
+- ASUS ROG Flow Z13 (GZ302) running Linux
+- \`z13ctl\` installed and its daemon running
+- Vicinae 0.31 or newer
+- A sudoers policy for password-less \`z13ctl\` writes (see the README)
+
+## Notes
+
+- Display refresh rate control is intentionally out of scope. Use your compositor for that.
+- Hardware mutations require the sudoers policy; status reads do not.
+- License: MIT
+`;
+
+export function AboutView() {
+  return (
+    <Detail
+      navigationTitle="About GZ302 Command Center"
+      markdown={MARKDOWN}
+      actions={
+        <ActionPanel>
+          <Action.OpenInBrowser
+            title="Open Repository"
+            icon={Icon.Globe}
+            url={REPOSITORY}
+          />
+          <Action.CopyToClipboard
+            title="Copy Version"
+            content={VERSION}
+            shortcut={Keyboard.Shortcut.Common.Copy}
+          />
+          <Action
+            title="Show Version"
+            icon={Icon.Info}
+            onAction={async () => {
+              await showToast({
+                style: Toast.Style.Success,
+                title: `GZ302 Command Center ${VERSION}`,
+              });
+            }}
+          />
+        </ActionPanel>
+      }
+    />
+  );
+}
