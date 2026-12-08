@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/rog-landscape.png" width="360" alt="ROG"></p>
+<p align="center"><img src="assets/rog-eye.png" width="180" alt="ROG"></p>
 
 <h1 align="center">GZ302 Command Center</h1>
 
@@ -34,12 +34,12 @@ policy is missing.
 
 ### Prebuilt bundle
 
-Download `gz302-command-center-1.0.0.tar.gz` from the
+Download `gz302-command-center-1.0.1.tar.gz` from the
 [latest release](https://github.com/psampir/gz302-vicinae/releases/latest), then:
 
 ```bash
 mkdir -p ~/.local/share/vicinae/extensions
-tar -xzf gz302-command-center-1.0.0.tar.gz -C ~/.local/share/vicinae/extensions
+tar -xzf gz302-command-center-1.0.1.tar.gz -C ~/.local/share/vicinae/extensions
 ```
 
 The archive contains a `gz302-command-center/` directory with the compiled
