@@ -1,13 +1,10 @@
-<p align="center"><img src="assets/rog-eye.png" width="180" alt="ROG"></p>
-
-<h1 align="center">GZ302 Command Center</h1>
-
-<p align="center">Unofficial community extension for the ASUS ROG Flow Z13 (GZ302)</p>
-
-<p align="center">
-  <a href="https://github.com/psampir/gz302-vicinae/actions/workflows/ci.yml"><img src="https://github.com/psampir/gz302-vicinae/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+<p align="left">
+  <img src="assets/extension_icon.png" width="96" height="96" alt="Vicinae GZ302 Command Center icon">
 </p>
+
+# Vicinae GZ302 Command Center
+
+Unofficial community extension for the ASUS ROG Flow Z13 (GZ302).
 
 A Vicinae extension that puts power profiles, TDP limits, fan curves,
 keyboard/lightbar RGB and battery charge limits a few keystrokes away. It drives
@@ -34,12 +31,12 @@ policy is missing.
 
 ### Prebuilt bundle
 
-Download `gz302-command-center-1.0.1.tar.gz` from the
-[latest release](https://github.com/psampir/gz302-vicinae/releases/latest), then:
+Download `gz302-command-center-1.0.2.tar.gz` from the
+[latest release](https://github.com/psampir/vicinae-gz302/releases/latest), then:
 
 ```bash
 mkdir -p ~/.local/share/vicinae/extensions
-tar -xzf gz302-command-center-1.0.1.tar.gz -C ~/.local/share/vicinae/extensions
+tar -xzf gz302-command-center-1.0.2.tar.gz -C ~/.local/share/vicinae/extensions
 ```
 
 The archive contains a `gz302-command-center/` directory with the compiled
@@ -54,8 +51,8 @@ add the equivalent `NOPASSWD` rule for `z13ctl`.
 ### From source
 
 ```bash
-git clone https://github.com/psampir/gz302-vicinae.git
-cd gz302-vicinae
+git clone https://github.com/psampir/vicinae-gz302.git
+cd vicinae-gz302
 npm ci
 npm run build
 sudo ./scripts/install-policy.sh

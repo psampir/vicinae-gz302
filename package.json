@@ -8,14 +8,14 @@
   "author": "psampir",
   "contributors": [],
   "icon": "extension_icon.png",
-  "version": "1.0.1",
-  "homepage": "https://github.com/psampir/gz302-vicinae",
+  "version": "1.0.2",
+  "homepage": "https://github.com/psampir/vicinae-gz302",
   "repository": {
     "type": "git",
-    "url": "https://github.com/psampir/gz302-vicinae.git"
+    "url": "https://github.com/psampir/vicinae-gz302.git"
   },
   "bugs": {
-    "url": "https://github.com/psampir/gz302-vicinae/issues"
+    "url": "https://github.com/psampir/vicinae-gz302/issues"
   },
   "platforms": ["Linux"],
   "commands": [

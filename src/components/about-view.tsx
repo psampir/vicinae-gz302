@@ -8,8 +8,8 @@ import {
   Toast,
 } from "@vicinae/api";
 
-const VERSION = "1.0.1";
-const REPOSITORY = "https://github.com/psampir/gz302-vicinae";
+const VERSION = "1.0.2";
+const REPOSITORY = "https://github.com/psampir/vicinae-gz302";
 
 const MARKDOWN = `# GZ302 Command Center
 

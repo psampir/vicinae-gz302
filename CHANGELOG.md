@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-08
+
+- White ROG Fearless Eye icon; README follows the layout of the other Vicinae
+  extensions.
+- Repository renamed to `vicinae-gz302`.
+
 ## 1.0.1 — 2026-12-08
 
 - Use the ROG Fearless Eye symbol alone as the project icon and README mark;
