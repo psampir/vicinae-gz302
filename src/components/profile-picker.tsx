@@ -64,6 +64,7 @@ export function ProfilePicker({ kind }: { kind: "ac" | "battery" }) {
       setConfig(next);
 
       let message = `${PROFILES[name].label} (${PROFILES[name].tdp} W) saved`;
+      let autoFailed = false;
 
       const isCurrentSource = kind === "ac" ? plugged === true : plugged === false;
       if (next.auto.enabled && isCurrentSource) {
@@ -71,12 +72,15 @@ export function ProfilePicker({ kind }: { kind: "ac" | "battery" }) {
         if (result.switched && result.target) {
           message += `; applied ${result.target.label} (${result.target.tdp} W)`;
         } else if (result.reason === "error" && result.error) {
+          autoFailed = true;
           message += `; auto-switch failed: ${formatError(result.error)}`;
         }
       }
 
-      toast.style = Toast.Style.Success;
-      toast.title = "Auto-switch profile saved";
+      toast.style = autoFailed ? Toast.Style.Failure : Toast.Style.Success;
+      toast.title = autoFailed
+        ? "Profile saved, but auto-switch failed"
+        : "Auto-switch profile saved";
       toast.message = message;
       pop();
     } catch (error) {

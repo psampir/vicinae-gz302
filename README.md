@@ -5,13 +5,13 @@ TDP limits, fan curves, keyboard/lightbar RGB and battery charge limits a few
 keystrokes away.
 
 This is a TypeScript/React rewrite of an older tray application. It drives
-[`z13ctl`](https://github.com/psampir/z13ctl) directly and does not depend on a
+[`z13ctl`](https://github.com/dahui/z13ctl) directly and does not depend on a
 desktop environment, tray implementation or specific compositor.
 
 ## Requirements
 
 - ASUS ROG Flow Z13 (GZ302) running Linux
-- [`z13ctl`](https://github.com/psampir/z13ctl) installed, with its daemon running for RGB access
+- [`z13ctl`](https://github.com/dahui/z13ctl) installed, with its daemon running for RGB access
 - Vicinae 0.31 or newer
 - Node.js 20 or newer (22 recommended) and npm
 - A sudoers policy allowing password-less `z13ctl` writes (installed by the script below)
@@ -171,8 +171,8 @@ Run `vicinae cmd ls` and check that the build output exists in
 building.
 
 **API version mismatch**
-The manifest pins `@vicinae/api` 0.31.0. Upgrade Vicinae to 0.31 or newer before
-building; `vici build` reports an error if the runtime is older.
+The manifest pins `@vicinae/api` 0.31.0. Keep the API package in sync with the
+installed Vicinae version and rebuild after upgrading Vicinae.
 
 **TDP writes above 75 W are rejected**
 Maximum (90 W) adds `--force` automatically. If a write still fails, check the

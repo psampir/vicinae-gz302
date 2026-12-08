@@ -20,6 +20,16 @@ export function defaultConfig(): AppConfig {
   };
 }
 
+let configDirReady: Promise<void> | null = null;
+
+/** Create the config directory so the "Open Config Folder" action always works. */
+export function ensureConfigDir(): Promise<void> {
+  configDirReady ??= mkdir(CONFIG_DIR, { recursive: true })
+    .then(() => undefined)
+    .catch(() => undefined);
+  return configDirReady;
+}
+
 function normalizeAuto(value: unknown): AutoConfig {
   const auto = defaultConfig().auto;
   if (!value || typeof value !== "object") return auto;
@@ -46,6 +56,7 @@ export function normalizeConfig(value: unknown): AppConfig {
 
 /** Read config.json, falling back to defaults on missing or invalid files. */
 export async function readConfig(): Promise<AppConfig> {
+  await ensureConfigDir();
   try {
     const raw = await readFile(CONFIG_PATH, "utf8");
     return normalizeConfig(JSON.parse(raw) as unknown);
