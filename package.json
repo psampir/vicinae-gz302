@@ -2,13 +2,21 @@
   "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
   "name": "gz302-command-center",
   "title": "GZ302 Command Center",
-  "description": "Power profiles, TDP, fan curves, RGB and battery control for the ASUS ROG Flow Z13 (GZ302).",
+  "description": "Unofficial community extension: power profiles, TDP, fan curves, RGB and battery control for the ASUS ROG Flow Z13 (GZ302).",
   "categories": ["System"],
   "license": "MIT",
   "author": "psampir",
   "contributors": [],
   "icon": "extension_icon.png",
   "version": "1.0.0",
+  "homepage": "https://github.com/psampir/gz302-vicinae",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/psampir/gz302-vicinae.git"
+  },
+  "bugs": {
+    "url": "https://github.com/psampir/gz302-vicinae/issues"
+  },
   "platforms": ["Linux"],
   "commands": [
     {

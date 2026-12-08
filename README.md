@@ -1,12 +1,22 @@
-# GZ302 Command Center
+<p align="center"><img src="assets/rog-landscape.png" width="360" alt="ROG"></p>
 
-A Vicinae extension for the ASUS ROG Flow Z13 (GZ302) that puts power profiles,
-TDP limits, fan curves, keyboard/lightbar RGB and battery charge limits a few
-keystrokes away.
+<h1 align="center">GZ302 Command Center</h1>
 
-This is a TypeScript/React rewrite of an older tray application. It drives
+<p align="center">Unofficial community extension for the ASUS ROG Flow Z13 (GZ302)</p>
+
+<p align="center">
+  <a href="https://github.com/psampir/gz302-vicinae/actions/workflows/ci.yml"><img src="https://github.com/psampir/gz302-vicinae/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+</p>
+
+A Vicinae extension that puts power profiles, TDP limits, fan curves,
+keyboard/lightbar RGB and battery charge limits a few keystrokes away. It drives
 [`z13ctl`](https://github.com/dahui/z13ctl) directly and does not depend on a
-desktop environment, tray implementation or specific compositor.
+specific desktop environment or compositor.
+
+> Unofficial community project. ASUS, ROG, Republic of Gamers and the ROG logo
+> are trademarks of ASUSTeK Computer Inc. This project is not affiliated with or
+> endorsed by ASUS. See [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Requirements
 
@@ -21,6 +31,27 @@ Every mutation uses `sudo -n`, so it fails cleanly instead of prompting when the
 policy is missing.
 
 ## Install
+
+### Prebuilt bundle
+
+Download `gz302-command-center-1.0.0.tar.gz` from the
+[latest release](https://github.com/psampir/gz302-vicinae/releases/latest), then:
+
+```bash
+mkdir -p ~/.local/share/vicinae/extensions
+tar -xzf gz302-command-center-1.0.0.tar.gz -C ~/.local/share/vicinae/extensions
+```
+
+The archive contains a `gz302-command-center/` directory with the compiled
+bundle and assets. The release also ships `SHA256SUMS`; verify with
+`sha256sum -c SHA256SUMS`. Vicinae discovers it without a restart; run
+`vicinae cmd ls | grep gz302` to confirm.
+
+The prebuilt bundle does not include the sudoers setup script. Use the
+`scripts/install-policy.sh` from a source checkout for the one-time policy, or
+add the equivalent `NOPASSWD` rule for `z13ctl`.
+
+### From source
 
 ```bash
 git clone https://github.com/psampir/gz302-vicinae.git
@@ -182,8 +213,16 @@ firmware or platform limits reported by `z13ctl tdp --get`.
 
 This extension is compositor-agnostic. It intentionally does **not** control
 display refresh rate or panel overdrive; use your compositor or the firmware
-utilities for that. It also does not depend on a tray or any desktop-specific configuration.
+utilities for that. It does not depend on any desktop-specific configuration.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
 MIT © 2026 psampir
+
+The MIT license applies to the source code. ASUS, ROG, Republic of Gamers and
+the ROG logo are trademarks or registered trademarks of ASUSTeK Computer Inc.;
+see [TRADEMARKS.md](TRADEMARKS.md).

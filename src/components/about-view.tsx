@@ -29,6 +29,12 @@ Power profiles, TDP, fan curves, RGB and battery control for the ASUS ROG Flow Z
 - Display refresh rate control is intentionally out of scope. Use your compositor for that.
 - Hardware mutations require the sudoers policy; status reads do not.
 - License: MIT
+
+## Trademarks
+
+Unofficial community extension. ASUS, ROG, Republic of Gamers and the ROG logo
+are trademarks or registered trademarks of ASUSTeK Computer Inc. This project is
+not affiliated with or endorsed by ASUS. See the repository's TRADEMARKS.md.
 `;
 
 export function AboutView() {
