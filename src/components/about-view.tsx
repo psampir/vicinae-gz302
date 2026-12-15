@@ -8,14 +8,14 @@ import {
   Toast,
 } from "@vicinae/api";
 
-const VERSION = "1.0.2";
+const VERSION = "1.1.0";
 const REPOSITORY = "https://github.com/psampir/vicinae-gz302";
 
 const MARKDOWN = `# GZ302 Command Center
 
 Version **${VERSION}**
 
-Power profiles, TDP, fan curves, RGB and battery control for the ASUS ROG Flow Z13 (GZ302).
+Power profiles, TDP, RGB and battery control for the ASUS ROG Flow Z13 (GZ302).
 
 ## Prerequisites
 

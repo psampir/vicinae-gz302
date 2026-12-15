@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-15
+
+- Removed: fan curve presets. The GZ302 EC enforces a firmware minimum curve
+  in custom mode (minimum ~3400 RPM, rising to 100% at high temperature), so
+  presets could not be quieter than firmware. Fans are firmware-managed, and
+  every profile apply resets them to firmware automatic.
+
 ## 1.0.2 — 2026-12-08
 
 - White ROG Fearless Eye icon; README follows the layout of the other Vicinae

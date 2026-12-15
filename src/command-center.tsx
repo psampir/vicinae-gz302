@@ -16,12 +16,6 @@ import { runAutoSwitch } from "./lib/auto";
 import { setChargeLimit } from "./lib/battery";
 import { CONFIG_DIR, readConfig, writeConfig } from "./lib/config";
 import { formatError } from "./lib/exec";
-import {
-  applyFanPreset,
-  FAN_PRESETS,
-  fanPresetLabel,
-  isHighTdp,
-} from "./lib/fan";
 import { applyProfile, profileIconPath, PROFILE_LIST, PROFILES } from "./lib/profiles";
 import { allOff, allRainbow, allWhite } from "./lib/rgb";
 import { getSnapshot } from "./lib/snapshot";
@@ -284,41 +278,6 @@ export default function Command() {
         ))}
       </List.Section>
 
-      <List.Section
-        title="Fan Curves"
-        subtitle={isHighTdp(snapshot.pl1) ? "High TDP curves active" : undefined}
-      >
-        {FAN_PRESETS.map((preset) => (
-          <List.Item
-            key={preset.name}
-            title={fanPresetLabel(preset, snapshot.pl1)}
-            subtitle={preset.description}
-            icon={preset.name === "auto" ? Icon.Wind : Icon.Gauge}
-            keywords={["fan", "curve", "cooling", preset.name]}
-            accessories={
-              preset.name === "auto"
-                ? [{ text: snapshot.fanMode ?? "unknown" }]
-                : []
-            }
-            actions={
-              <ActionPanel>
-                <Action
-                  title={`Apply ${preset.label}`}
-                  icon={Icon.Wind}
-                  onAction={() =>
-                    void runMutation({
-                      title: `Applying ${preset.label} fan curve…`,
-                      success: `${preset.label} fan curve applied`,
-                      action: () => applyFanPreset(preset.name, snapshot.pl1),
-                    })
-                  }
-                />
-              </ActionPanel>
-            }
-          />
-        ))}
-      </List.Section>
-
       <List.Section title="RGB">
         <List.Item
           title="All Off"
@@ -469,7 +428,7 @@ export default function Command() {
         />
         <List.Item
           title="About GZ302 Command Center"
-          subtitle="Version 1.0.2 · MIT"
+          subtitle="Version 1.1.0 · MIT"
           icon={Icon.Info}
           keywords={["about", "version", "help"]}
           actions={

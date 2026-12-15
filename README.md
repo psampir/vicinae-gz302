@@ -6,7 +6,7 @@
 
 Unofficial community extension for the ASUS ROG Flow Z13 (GZ302).
 
-A Vicinae extension that puts power profiles, TDP limits, fan curves,
+A Vicinae extension that puts power profiles, TDP limits,
 keyboard/lightbar RGB and battery charge limits a few keystrokes away. It drives
 [`z13ctl`](https://github.com/dahui/z13ctl) directly and does not depend on a
 specific desktop environment or compositor.
@@ -31,12 +31,12 @@ policy is missing.
 
 ### Prebuilt bundle
 
-Download `gz302-command-center-1.0.2.tar.gz` from the
+Download `gz302-command-center-1.1.0.tar.gz` from the
 [latest release](https://github.com/psampir/vicinae-gz302/releases/latest), then:
 
 ```bash
 mkdir -p ~/.local/share/vicinae/extensions
-tar -xzf gz302-command-center-1.0.2.tar.gz -C ~/.local/share/vicinae/extensions
+tar -xzf gz302-command-center-1.1.0.tar.gz -C ~/.local/share/vicinae/extensions
 ```
 
 The archive contains a `gz302-command-center/` directory with the compiled
@@ -79,7 +79,7 @@ npm run lint       # vici lint
 
 | Command | Entry point | Description |
 | --- | --- | --- |
-| GZ302 Command Center | `command-center` | Main list: status, profiles, battery, fans, RGB, auto-switch |
+| GZ302 Command Center | `command-center` | Main list: status, profiles, battery, RGB, auto-switch |
 | GZ302 Profile | `profile` | Switch profile from the command line or a deeplink |
 | GZ302 Status | `status` | Full status detail view |
 | GZ302 RGB | `rgb` | Keyboard and lightbar RGB controls |
@@ -100,21 +100,6 @@ npm run lint       # vici lint
 Applying a profile sets the firmware base profile, writes the explicit TDP and
 resets the fan curve to firmware automatic. Profile and TDP writes must succeed
 before the profile is recorded; a failed fan reset is reported as a warning.
-
-## Fan curves
-
-Fan presets are TDP-aware. The high-TDP curves are used when PL1 is above 75 W.
-
-| Preset | Low TDP | High TDP |
-| --- | --- | --- |
-| Silent | Quiet ramp from 0% | Clamped near 80% and limited |
-| Balanced | Moderate ramp | Slightly stronger ramp |
-| Performance | Aggressive ramp | Strongest normal ramp |
-| Aggressive | Maximum cooling | Near-maximum throughout |
-
-`Auto (firmware)` restores the firmware fan mode. `Silent` and `Balanced` are
-labelled **high TDP — limited** above 75 W because their low-temperature section
-is raised to protect the APU.
 
 ## RGB
 
@@ -189,6 +174,13 @@ The sudoers policy is missing or points at a different `z13ctl` path. Re-run
 **Profile or fan changes fail but status works**
 Status reads do not need root; writes do. Confirm the daemon is running if RGB
 commands fail, and check `z13ctl status` for device errors.
+
+**Custom fan curves were removed**
+Hardware testing showed the GZ302 EC enforces a firmware minimum fan curve in
+custom mode (minimum ~3400 RPM, rising to 100% under sustained load), so custom
+presets could not be quieter than firmware and saturated to maximum under load.
+Fans are therefore always firmware-managed, and every profile change resets
+them to firmware automatic (`z13ctl fancurve --reset`).
 
 **RGB commands report a HID or permission error**
 Install the policy, then run `z13ctl setup` once if udev rules are missing.
