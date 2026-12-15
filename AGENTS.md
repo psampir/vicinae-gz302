@@ -28,6 +28,22 @@ vicinae cmd launch @psampir/gz302-command-center:profile gaming
 z13ctl status   # expect: mode auto, TDP 70/70/70
 ```
 
+## Release
+
+- Tag `vX.Y.Z` (lightweight) on the release commit. Build, then tar the
+  installed bundle directory (`gz302-command-center/`) and add `SHA256SUMS`.
+- GitHub release notes contain **only that version's section** extracted from
+  `CHANGELOG.md`, never the whole file:
+
+  ```bash
+  awk -v ver="1.1.0" '$0 ~ "^## " ver " " {f=1} /^## / && !($0 ~ "^## " ver " ") {f=0} f' CHANGELOG.md
+  ```
+
+  `CHANGELOG.md` itself stays cumulative; the release page is per-version.
+- Assets on the release: `gz302-command-center-<version>.tar.gz` and
+  `SHA256SUMS`. Publishing (tag push + `gh release create`) is the
+  maintainer's step.
+
 ## Access quirks (agent shells)
 
 - Agent shells cannot run `sudo` (sandbox rejects it). The extension itself
