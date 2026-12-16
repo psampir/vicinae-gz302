@@ -24,8 +24,10 @@ specific desktop environment or compositor.
 - A sudoers policy allowing password-less `z13ctl` writes (installed by the script below)
 
 Status reads (`z13ctl status`, `z13ctl batterylimit --get`) work without root.
-Every mutation uses `sudo -n`, so it fails cleanly instead of prompting when the
-policy is missing.
+Base-profile changes and the fan-curve reset run as your user through the
+`z13ctl` daemon so its saved state stays in sync; TDP and battery-limit writes,
+and RGB commands when device permissions are missing, use `sudo -n` and fail
+cleanly instead of prompting when the policy is missing.
 
 ## Install
 
@@ -98,7 +100,9 @@ npm run lint       # vici lint
 | Maximum | `performance` | 90 W | Requires `--force` for the TDP write |
 
 Applying a profile sets the firmware base profile, writes the explicit TDP and
-resets the fan curve to firmware automatic. Profile and TDP writes must succeed
+resets the fan curve to firmware automatic. The base-profile write and fan reset
+go through the user `z13ctl` daemon, which clears any saved custom fan curve so
+it is not restored after sleep/resume. Profile and TDP writes must succeed
 before the profile is recorded; a failed fan reset is reported as a warning.
 
 ## RGB
@@ -181,6 +185,12 @@ custom mode (minimum ~3400 RPM, rising to 100% under sustained load), so custom
 presets could not be quieter than firmware and saturated to maximum under load.
 Fans are therefore always firmware-managed, and every profile change resets
 them to firmware automatic (`z13ctl fancurve --reset`).
+
+**Fans get louder after sleep/resume**
+Older versions saved a custom fan curve in z13ctl's state; if that state was
+left behind, the z13ctl daemon restored the curve on resume. Re-apply any
+profile with the current extension, or run `z13ctl profile --set performance`
+and `z13ctl fancurve --reset` as your user (without `sudo`), to clear it.
 
 **RGB commands report a HID or permission error**
 Install the policy, then run `z13ctl setup` once if udev rules are missing.

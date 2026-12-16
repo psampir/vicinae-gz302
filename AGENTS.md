@@ -46,12 +46,18 @@ z13ctl status   # expect: mode auto, TDP 70/70/70
 
 ## Access quirks (agent shells)
 
-- Agent shells cannot run `sudo` (sandbox rejects it). The extension itself
-  uses `sudo -n` via the NOPASSWD policy from `scripts/install-policy.sh`.
-- `z13ctl fancurve` works **without** sudo: the `asus_custom_fan_curve` hwmon
-  files are group-writable (`root:users`, and the user is in `users`).
-- TDP/profile writes are root-only (`ppt_pl1_spl`, `platform_profile` are
-  0644 root) — those need the extension's `sudo -n` path, not direct CLI.
+- Agent shells cannot run `sudo` (sandbox rejects it). The extension uses
+  `sudo -n` via the NOPASSWD policy from `scripts/install-policy.sh` for TDP
+  and battery-limit writes.
+- `z13ctl fancurve` and `z13ctl profile` work **without** sudo: the hwmon
+  `pwm*_enable`/`asus_custom_fan_curve` files and `platform_profile` are
+  group-writable (`root:users`, and the user is in `users`). The extension
+  runs them user-first so they reach the daemon socket and update daemon state
+  (`--set`/`--reset` via daemon clear saved `fan_curve`).
+- TDP writes are root-only (`ppt_pl1_spl` is 0644 root) — those need the
+  extension's `sudo -n` path. Running `z13ctl` under sudo loses
+  `XDG_RUNTIME_DIR`, so it bypasses the user daemon socket and does not update
+  `~/.local/state/z13ctl/state.json`.
 - hwmon numbers are unstable across boots: find devices by `name`
   (`asus` = RPM readings, `asus_custom_fan_curve` = curve points).
 - Fan RPM responds with ~15–20 s lag after a curve/mode change; sample for at
@@ -70,6 +76,11 @@ z13ctl status   # expect: mode auto, TDP 70/70/70
 - A profile change (`platform_profile` write) makes the kernel drop custom
   fan curves silently — one reason profile apply always ends with
   `fancurve --reset` instead of trusting prior state.
+- **Never invoke profile/fan-curve mutations via sudo.** sudo bypasses the user
+  daemon socket, leaving a saved `profile: "custom"` + `fan_curve` in
+  `~/.local/state/z13ctl/state.json`; on sleep/resume the daemon restores that
+  curve ("resume: fan curve restored") and fans get louder until a profile is
+  re-applied through the daemon.
 - `z13ctl status` TDP line shows last-written PPT values; firmware may have
   re-applied its own limits after a `platform_profile` write.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: fans got louder after sleep/resume because a custom fan curve saved
+  by older versions was restored by the z13ctl daemon. Profile and fan-curve
+  reset commands now run as the user through the daemon, clearing its saved
+  custom state instead of leaving it for resume restore.
+
 ## 1.1.0 — 2026-12-15
 
 - Removed: fan curve presets. The GZ302 EC enforces a firmware minimum curve

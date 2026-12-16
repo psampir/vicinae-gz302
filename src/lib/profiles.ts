@@ -1,5 +1,6 @@
 import {
   describeResult,
+  runZ13,
   runZ13Sudo,
   withMutationLock,
   WRITE_TIMEOUT_MS,
@@ -118,9 +119,25 @@ export function inferProfile(
 }
 
 /**
+ * Prefer running a command as the current user so z13ctl reaches its daemon
+ * socket and updates the daemon's persisted state. Fall back to sudo only when
+ * the unprivileged path fails (for example missing udev permissions).
+ */
+async function runUserFirst(args: string[]) {
+  const direct = await runZ13(args, WRITE_TIMEOUT_MS);
+  if (direct.code === 0) return direct;
+  return runZ13Sudo(args, WRITE_TIMEOUT_MS);
+}
+
+/**
  * Apply a profile: firmware base profile, explicit TDP, then reset the fan
  * curve to firmware automatic. State is only persisted once the profile and
  * TDP writes succeeded; a failed fan reset is reported as a warning.
+ *
+ * The base profile and fan reset run without sudo on purpose: going through
+ * the z13ctl daemon updates its state, so an old saved custom fan curve is
+ * cleared and is not restored on sleep/resume. sudo bypasses the user socket
+ * and leaves that saved state untouched.
  */
 export function applyProfile(name: string): Promise<MutationResult> {
   return withMutationLock(async () => {
@@ -130,10 +147,7 @@ export function applyProfile(name: string): Promise<MutationResult> {
 
     const definition = PROFILES[name];
 
-    const base = await runZ13Sudo(
-      ["profile", "--set", definition.base],
-      WRITE_TIMEOUT_MS,
-    );
+    const base = await runUserFirst(["profile", "--set", definition.base]);
     if (base.code !== 0) {
       return {
         ok: false,
@@ -152,7 +166,7 @@ export function applyProfile(name: string): Promise<MutationResult> {
       };
     }
 
-    const fan = await runZ13Sudo(["fancurve", "--reset"], WRITE_TIMEOUT_MS);
+    const fan = await runUserFirst(["fancurve", "--reset"]);
     const fanWarning =
       fan.code === 0
         ? undefined
