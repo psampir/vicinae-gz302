@@ -428,7 +428,7 @@ export default function Command() {
         />
         <List.Item
           title="About GZ302 Command Center"
-          subtitle="Version 1.1.0 · MIT"
+          subtitle="Version 1.1.1 · MIT"
           icon={Icon.Info}
           keywords={["about", "version", "help"]}
           actions={

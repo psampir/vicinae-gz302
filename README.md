@@ -33,12 +33,12 @@ cleanly instead of prompting when the policy is missing.
 
 ### Prebuilt bundle
 
-Download `gz302-command-center-1.1.0.tar.gz` from the
+Download `gz302-command-center-1.1.1.tar.gz` from the
 [latest release](https://github.com/psampir/vicinae-gz302/releases/latest), then:
 
 ```bash
 mkdir -p ~/.local/share/vicinae/extensions
-tar -xzf gz302-command-center-1.1.0.tar.gz -C ~/.local/share/vicinae/extensions
+tar -xzf gz302-command-center-1.1.1.tar.gz -C ~/.local/share/vicinae/extensions
 ```
 
 The archive contains a `gz302-command-center/` directory with the compiled

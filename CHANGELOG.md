@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 — 2026-12-17
 
 - Fixed: fans got louder after sleep/resume because a custom fan curve saved
   by older versions was restored by the z13ctl daemon. Profile and fan-curve
